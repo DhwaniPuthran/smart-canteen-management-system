@@ -1,0 +1,53 @@
+
+{% extends 'djangoapp/admin_base.html' %}
+{% load static %}
+
+{% block title %}Upload Menu | Smart Canteen{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'djangoapp/upload_menu.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Upload Canteen Menu</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+        <!-- Form comes from views.py , as_p puts the fields in <p> -->
+        {{ form.as_p }}
+
+        <button type="submit">Upload Menu</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Uploaded Menus</h2>
+
+    {% for doc in documents %}
+
+        <div class="document">
+
+            <strong>{{ doc.title }}</strong><br>
+
+            Uploaded: {{ doc.uploaded_at }}<br>
+
+            <a href="{{ doc.uploaded_file.url }}" target="_blank">
+                View / Download
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No menus have been uploaded yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

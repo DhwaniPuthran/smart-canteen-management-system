@@ -1,0 +1,356 @@
+
+/* =========================
+   GLOBAL STYLING
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #F3F3F8;
+    color: #30364A;
+    line-height: 1.6;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 30px 5% 24px;
+    text-align: center;
+
+    background: linear-gradient(
+        120deg,
+        #343B59,
+        #414C70,
+        #514B70,
+        #343B59
+    );
+
+    background-size: 300% 300%;
+    animation: gradientMove 14s ease infinite;
+
+    border-bottom: 1px solid #69728F;
+    box-shadow: 0 8px 30px rgba(40, 45, 75, 0.2);
+}
+
+/* Decorative Circles */
+
+header::before,
+header::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+header::before {
+    width: 280px;
+    height: 280px;
+    top: -170px;
+    left: 8%;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+header::after {
+    width: 350px;
+    height: 350px;
+    bottom: -260px;
+    right: 10%;
+    background: rgba(177, 173, 220, 0.12);
+}
+
+/* Animated Gradient */
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* =========================
+   HEADER TOP
+========================= */
+
+.header-top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Logo and Title */
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.logo {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    padding: 5px;
+
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(8px);
+
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.25));
+
+    transition: all 0.4s ease;
+}
+
+.logo:hover {
+    transform: rotate(-8deg) scale(1.12);
+    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.5));
+}
+
+.logo-container h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    color: #FFFFFF;
+
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================
+   TAGLINE
+========================= */
+
+.p1 {
+    margin: 8px 0 26px;
+    color: #D8DCEC;
+    font-size: 14px;
+    letter-spacing: 1.3px;
+    font-style: italic;
+}
+
+/* =========================
+   LOGOUT BUTTON
+========================= */
+
+.logout-form {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+}
+
+.logout-btn {
+    padding: 10px 22px;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: #E78B78;
+    border-color: #E78B78;
+    color: white;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 7px 20px rgba(231, 139, 120, 0.3);
+}
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.main_nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.main_nav a {
+    position: relative;
+    text-decoration: none;
+    color: #E5E8F3;
+
+    padding: 9px 17px;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+
+    transition: all 0.3s ease;
+}
+
+/* Animated Underline */
+
+.main_nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+
+    width: 0;
+    height: 2px;
+
+    background: #E9A18F;
+    border-radius: 5px;
+
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.main_nav a:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-3px);
+}
+
+.main_nav a:hover::after {
+    width: 55%;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+main {
+    min-height: 65vh;
+    padding: 35px 6%;
+}
+
+section {
+    padding: 20px 0;
+}
+
+/* =========================
+   HORIZONTAL LINE
+========================= */
+
+hr {
+    border: none;
+    height: 1px;
+    background: #DDE0EA;
+    margin: 0;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    position: relative;
+    background: #343B59;
+    color: #D8DCEC;
+
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+
+    border-top: 3px solid #747D9C;
+}
+
+footer p {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 0.7px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 25px 15px;
+    }
+
+    .header-top {
+        padding-top: 45px;
+    }
+
+    .logout-form {
+        top: -15px;
+        right: 0;
+    }
+
+    .logo-container {
+        gap: 10px;
+    }
+
+    .logo-container h1 {
+        font-size: 27px;
+    }
+
+    .logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .p1 {
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    .main_nav {
+        gap: 5px;
+    }
+
+    .main_nav a {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .logout-btn {
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+
+    main {
+        padding: 20px 15px;
+    }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -1,0 +1,105 @@
+
+/* Contact Page */
+
+.contact-page {
+    min-height: 100vh;
+    padding: 40px 7%;
+    background: #f5f7fb;
+}
+
+/* Header */
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact-header h1 {
+    color: #263b64;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.contact-header p {
+    color: #777;
+    font-size: 16px;
+}
+
+/* Contact Cards */
+
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.contact-card {
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-6px);
+}
+
+.contact-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.contact-card h3 {
+    color: #263b64;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.contact-card p {
+    color: #666;
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+/* Assistance Section */
+
+.contact-message {
+    background: #263b64;
+    color: white;
+    text-align: center;
+    padding: 35px 25px;
+    margin: 45px auto 0;
+    max-width: 900px;
+    border-radius: 14px;
+}
+
+.contact-message h2 {
+    margin-bottom: 15px;
+    font-size: 25px;
+}
+
+.contact-message p {
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-header h1 {
+        font-size: 28px;
+    }
+
+    .contact-page {
+        padding: 30px 5%;
+    }
+}

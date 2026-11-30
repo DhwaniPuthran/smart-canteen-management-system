@@ -1,0 +1,89 @@
+
+{% extends 'djangoapp/admin_base.html' %}
+
+{% block title %}
+Admin Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-header">
+    <h2>Welcome, Admin!</h2>
+    <p>Here's an overview of your Smart Canteen.</p>
+</div>
+
+<div class="dashboard-cards">
+
+    <div class="dashboard-card">
+        <h3>Total Food Items</h3>
+        <p>{{ total_food_items }}</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Food Categories</h3>
+        <p>{{ total_categories }}</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Total Orders</h3>
+        <p>{{ total_orders }}</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Total Students</h3>
+        <p>{{ total_students }}</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Completed Order Revenue</h3>
+        <p>₹{{ total_revenue|floatformat:2 }}</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Total Feedback</h3>
+        <p>{{ total_feedback }}</p>
+    </div>
+
+</div>
+
+<div class="recent-orders">
+
+    <h3>Recent Orders</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Student</th>
+                <th>Order Date</th>
+                <th>Pickup Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for order in recent_orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>
+                    {% if order.student %}
+                        {{ order.student.student_id }}
+                    {% else %}
+                        Unknown
+                    {% endif %}
+                </td>
+                <td>{{ order.order_date|date:"d M Y" }}</td>
+                <td>{{ order.pickup_time|time:"h:i A" }}</td>
+                <td>{{ order.status }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No orders available yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,211 @@
+.menu-page {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 20px 25px 50px;
+    color: #30364A;
+}
+
+/* =========================
+   MENU HEADING
+========================= */
+
+.menu-heading {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        #343B59,
+        #414C70,
+        #514B70
+    );
+
+    text-align: center;
+    padding: 55px 20px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+
+    box-shadow: 0 10px 25px rgba(52,59,89,0.15);
+}
+
+.menu-heading::before {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 30px solid rgba(255,255,255,0.07);
+    border-radius: 50%;
+    top: -120px;
+    left: 8%;
+}
+
+.menu-heading::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: rgba(233,161,143,0.14);
+    border-radius: 50%;
+    bottom: -110px;
+    right: 10%;
+}
+
+.menu-heading h2 {
+    position: relative;
+    z-index: 1;
+    color: #FFFFFF;
+    font-size: 36px;
+    margin: 0 0 10px;
+}
+
+.menu-heading p {
+    position: relative;
+    z-index: 1;
+    color: #D8DCEC;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* =========================
+   MENU TABLE CONTAINER
+========================= */
+
+.menu-table-section {
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 18px;
+
+    border: 1px solid #E2E3ED;
+
+    box-shadow: 0 8px 28px rgba(52,59,89,0.07);
+
+    overflow-x: auto;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.menu-page table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    border: none;
+}
+
+/* Table Heading */
+
+.menu-page thead {
+    background: #414C70;
+    color: #FFFFFF;
+}
+
+.menu-page th {
+    padding: 18px 20px;
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+/* Table Rows */
+
+.menu-page td {
+    padding: 20px;
+    font-size: 15px;
+    color: #454B60;
+    border-bottom: 1px solid #E9EAF0;
+}
+
+/* Alternating Background */
+
+.menu-page tbody tr:nth-child(even) {
+    background: #F6F6FA;
+}
+
+.menu-page tbody tr:nth-child(odd) {
+    background: #FFFFFF;
+}
+
+/* Hover Effect */
+
+.menu-page tbody tr {
+    transition: background 0.3s ease;
+}
+
+.menu-page tbody tr:hover {
+    background: #FCEDE8;
+}
+
+/* Food Item */
+
+.menu-page td:first-child {
+    color: #343B59;
+    font-weight: 650;
+}
+
+/* Price */
+
+.menu-page td:nth-child(3) {
+    color: #514B70;
+    font-weight: 700;
+}
+
+/* =========================
+   AVAILABILITY LABEL
+========================= */
+
+.available {
+    display: inline-block;
+    padding: 6px 14px;
+
+    background: #E6F3E9;
+    color: #34764A;
+
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 650px) {
+
+    .menu-page {
+        padding: 15px;
+    }
+
+    .menu-heading {
+        padding: 40px 15px;
+    }
+
+    .menu-heading h2 {
+        font-size: 28px;
+    }
+
+    .menu-table-section {
+        padding: 15px;
+    }
+
+    .menu-page th,
+    .menu-page td {
+        padding: 13px 12px;
+        font-size: 13px;
+    }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-page *,
+    .menu-page *::before,
+    .menu-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

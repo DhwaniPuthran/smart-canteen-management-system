@@ -1,0 +1,75 @@
+{% extends 'djangoapp/base.html' %}
+{% load static %}
+
+{% block title %}Update Order{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'djangoapp/pre_order.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="preorder-page">
+    <section>
+        <h2>Update Your Order</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="name">Student Name:</label>
+            <input type="text" value="{{ request.user.username }}"
+                   id="name" readonly>
+
+            <label for="student_id">Student ID:</label>
+            <input type="text" value="{{ student.student_id }}"
+                   id="student_id" readonly>
+
+            <label for="food">Select Food:</label>
+
+            <select id="food" name="food" required>
+                <option disabled value="">--Select Food--</option>
+
+                {% regroup food_items by category as category_list %}
+
+                {% for category in category_list %}
+                    <optgroup label="{{ category.grouper.name }}">
+                        {% for item in category.list %}
+                            <option value="{{ item.id }}"
+                                {% if item.id == order_item.food_item_id %}selected{% endif %}>
+                                {{ item.name }} - ₹{{ item.price }}
+                            </option>
+                        {% endfor %}
+                    </optgroup>
+                {% endfor %}
+            </select>
+
+            <label>Add-ons:</label>
+
+            <input type="checkbox" id="cheese" name="cheese"
+                   value="cheese" {% if order_item.cheese %}checked{% endif %}>
+            <label for="cheese">Extra Cheese (₹15)</label>
+
+            <input type="checkbox" id="sauce" name="sauce"
+                   value="sauce" {% if order_item.sauce %}checked{% endif %}>
+            <label for="sauce">Extra Sauce (₹10)</label>
+
+            <input type="checkbox" id="fries" name="fries"
+                   value="fries" {% if order_item.fries %}checked{% endif %}>
+            <label for="fries">French Fries (₹100)</label>
+
+            <label for="quantity">Quantity:</label>
+            <input type="number" value="{{ order_item.quantity }}"
+                   name="quantity" id="quantity" min="1" required>
+
+            <label for="pickup">Pickup Time:</label>
+            <input type="time" value="{{ order.pickup_time|time:'H:i' }}"
+                   id="pickup" name="pickup" required>
+
+            <label for="instructions">Special Instructions:</label>
+            <textarea id="instructions" name="instructions">{{ order.instructions }}</textarea>
+
+            <button type="submit">Update Order</button>
+            <button type="reset">Reset</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

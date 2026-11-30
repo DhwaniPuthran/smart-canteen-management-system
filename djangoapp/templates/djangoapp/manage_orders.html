@@ -1,0 +1,140 @@
+
+{% extends 'djangoapp/admin_base.html' %}
+
+{% block title %}Manage Orders{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-header">
+    <h2>Manage Orders</h2>
+    <p>View student orders and manage their order status.</p>
+</div>
+
+<!-- SUCCESS AND ERROR MESSAGES -->
+{% if messages %}
+    {% for message in messages %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+<!-- FILTER ORDERS -->
+<div class="category-form-card">
+    <h3>Filter Orders</h3>
+
+    <form method="GET" class="order-filter-form">
+
+        <label for="status">Select Order Status:</label>
+
+        <select name="status" id="status">
+            <option value="">All Orders</option>
+
+            {% for value, label in status_choices %}
+                <option value="{{ value }}"
+                    {% if selected_status == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="admin-btn">
+            Apply Filter
+        </button>
+
+        <a href="{% url 'manage_orders' %}" class="cancel-btn">
+            Clear Filter
+        </a>
+
+    </form>
+</div>
+
+<!-- ORDERS TABLE -->
+<div class="category-table-card">
+    <h3>All Student Orders</h3>
+
+    <div class="orders-table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Student ID</th>
+                    <th>Order Date</th>
+                    <th>Pickup Time</th>
+                    <th>Food Items</th>
+                    <th>Total Amount</th>
+                    <th>Current Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for order in orders %}
+                <tr>
+
+                    <td>#{{ order.id }}</td>
+
+                    <td>
+                        {% if order.student %}
+                            {{ order.student.student_id }}
+                        {% else %}
+                            Unknown
+                        {% endif %}
+                    </td>
+
+                    <td>{{ order.order_date|date:"d M Y, h:i A" }}</td>
+
+                    <td>{{ order.pickup_time|time:"h:i A" }}</td>
+
+                    <td>
+                        {% for item in order.items.all %}
+                            <div class="order-food-item">
+                                {{ item.food_item.name }}
+                                × {{ item.quantity }}
+                            </div>
+                        {% empty %}
+                            <span class="empty-order">No items recorded</span>
+                        {% endfor %}
+                    </td>
+
+                    <td>₹{{ order.total_amount|floatformat:2 }}</td>
+
+                    <td>
+                        <span class="order-status">
+                            {{ order.status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <form method="POST"
+                              action="{% url 'update_order_status' order.id %}">
+                            {% csrf_token %}
+
+                            <select name="status" class="status-select">
+                                {% for value, label in status_choices %}
+                                    <option value="{{ value }}"
+                                        {% if order.status == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+
+                            <button type="submit" class="admin-btn update-status-btn">
+                                Update
+                            </button>
+                        </form>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="8">No orders found.</td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

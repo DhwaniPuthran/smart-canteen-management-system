@@ -1,0 +1,78 @@
+{% extends 'djangoapp/admin_base.html' %}
+{% load static %}
+
+{% block title %}Manage Feedback{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'djangoapp/feedback.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-content">
+
+    <h2>Student Feedback</h2>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Feedback ID</th>
+                    <th>Student ID</th>
+                    <th>Order ID</th>
+                    <th>Rating</th>
+                    <th>Comments</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for feedback in feedbacks %}
+
+                <tr>
+                    <td>{{ feedback.id }}</td>
+
+                    <td>
+                        {% if feedback.student %}
+                            {{ feedback.student.student_id }}
+                        {% else %}
+                            Unknown
+                        {% endif %}
+                    </td>
+
+                    <td>#{{ feedback.order.id }}</td>
+
+                    <td>
+                        {{ feedback.rating }}/5
+                        ⭐
+                    </td>
+
+                    <td>
+                        {{ feedback.comments|default:"No comments" }}
+                    </td>
+
+                    <td>
+                        {{ feedback.created_at|date:"d M Y, h:i A" }}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6">
+                        No feedback submitted yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

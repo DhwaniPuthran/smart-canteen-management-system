@@ -1,0 +1,86 @@
+{% extends 'djangoapp/base.html' %}
+{% load static %}
+
+
+{% block title %}Pre Order Page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'djangoapp/pre_order.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="preorder-page">
+        <section>
+            <h2>Pre-Order Your Food</h2>
+
+            <form action="{% url 'add_student' %}" method="POST">
+                {% csrf_token %}
+
+                <label for="name">Student Name:</label>
+                <input type="text" name="name" value="{{ username }}" readonly id="name" placeholder="Enter Your Name Here!!">
+                <p id="name_error" style="color: red;font-size: 12px; margin-top: 1px;"></p>
+
+                <label for="student_id">Student ID:</label>
+                <input type="text" name="student_id" value="{{ student_id }}" readonly id="student_id" placeholder="Enter Your ID!!">
+                <p id="student_id_error" style="color: red;font-size: 12px; margin-top: 1px;"></p>
+
+                <label for="food">Select Food:</label>
+
+                <select id="food" name="food" required>
+                    <option selected disabled value="">
+                        --Select Category and Food--
+                    </option>
+
+                    {% regroup food_items by category as category_list %}
+
+                    {% for category in category_list %}
+                        <optgroup label="{{ category.grouper.name }}">
+
+                            {% for item in category.list %}
+                                <option value="{{ item.id }}">
+                                    {{ item.name }} - ₹{{ item.price }}
+                                </option>
+                            {% endfor %}
+
+                        </optgroup>
+                    {% empty %}
+                        <option disabled>No food items available</option>
+                    {% endfor %}
+                </select>
+                <p id="food_error" style="color: red;font-size: 12px; margin-top: 1px;"></p>
+
+                <label>Add-ons:</label>
+
+                <input type="checkbox" id="cheese" name="cheese" value="cheese">
+                <label for="cheese">Extra Cheese (Rs.15)</label>
+
+                <input type="checkbox" id="sauce" name="sauce" value="sauce">
+                <label for="sauce">Extra Sauce (Rs.10)</label>
+
+                <input type="checkbox" id="fries" name="fries" value="fries">
+                <label for="fries">French Fries (Rs.100)</label>
+
+                <label for="quantity">Quantity:</label>
+                <input type="number" name="quantity" id="quantity" placeholder="Enter Quantity!!">
+                <p id="quantity_error" style="color: red;font-size: 12px; margin-top: 1px;"></p>
+
+                <label for="pickup">Pickup Time:</label>
+                <input type="time" id="pickup" name="pickup">
+                <p id="pickup_error" style="color: red;font-size: 12px; margin-top: 1px;"></p>
+
+
+                <label for="instructions">Special Instructions:</label>
+                <textarea id="instructions" name="instructions"></textarea>
+
+                <button type="submit" onclick="return btnPlaceOrder()">Place Order</button>
+                <button type="reset" onclick="btnReset()">Reset</button>
+
+            </form>
+        </section>
+
+    </main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'djangoapp/pre_order.js' %}"></script>
+{% endblock %}

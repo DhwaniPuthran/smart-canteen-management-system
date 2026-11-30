@@ -1,0 +1,31 @@
+
+{% extends 'djangoapp/admin_base.html' %}
+
+{% block title %}Edit Category{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-header">
+    <h2>Edit Food Category</h2>
+    <p>Update the category information.</p>
+</div>
+
+<div class="category-form-card">
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="admin-btn">
+            Save Changes
+        </button>
+
+        <a href="{% url 'manage_categories' %}" class="cancel-btn">
+            Cancel
+        </a>
+    </form>
+
+</div>
+
+{% endblock %}

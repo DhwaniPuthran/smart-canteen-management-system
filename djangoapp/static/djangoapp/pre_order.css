@@ -1,0 +1,292 @@
+/* =========================
+   PRE-ORDER PAGE
+========================= */
+
+.preorder-page {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 20px 50px;
+    color: #30364A;
+}
+
+/* =========================
+   SECTION
+========================= */
+
+.preorder-page section {
+    width: 100%;
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 35px;
+    background: #FFFFFF;
+    border: 1px solid #E2E3ED;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(52, 59, 89, 0.08);
+}
+
+/* =========================
+   HEADING
+========================= */
+
+.preorder-page h2 {
+    background: linear-gradient(
+        120deg,
+        #343B59,
+        #414C70,
+        #514B70
+    );
+
+    color: #FFFFFF;
+    text-align: center;
+    font-size: 27px;
+
+    padding: 22px;
+    margin: -35px -35px 30px;
+
+    border-radius: 19px 19px 0 0;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.preorder-page form {
+    width: 100%;
+    padding: 10px 5px;
+    border: none;
+    border-radius: 12px;
+    background: #FFFFFF;
+    box-shadow: none;
+    transition: none;
+}
+.preorder-page form {
+    width: 100%;
+    padding: 20px;
+    border: 2px solid #E2E3ED;
+    border-radius: 15px;
+    background: #FFFFFF;
+
+    box-shadow: 0 4px 15px rgba(52, 59, 89, 0.05);
+
+    transition: all 0.4s ease;
+}
+
+/* Form Hover Effect */
+
+.preorder-page form:hover {
+    border-color: #747D9C;
+
+    box-shadow:
+        0 0 0 4px rgba(116, 125, 156, 0.08),
+        0 10px 28px rgba(52, 59, 89, 0.13);
+
+    transform: translateY(-3px);
+}
+
+/* =========================
+   LABELS
+========================= */
+
+.preorder-page form label {
+    display: block;
+    margin-top: 17px;
+    margin-bottom: 7px;
+
+    color: #414C70;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+/* =========================
+   INPUT FIELDS
+========================= */
+
+.preorder-page input:not([type="checkbox"]),
+.preorder-page select,
+.preorder-page textarea {
+    display: block;
+    width: 100%;
+
+    padding: 12px 14px;
+    margin-bottom: 5px;
+
+    border: 1px solid #D9DCE8;
+    border-radius: 9px;
+
+    background: #F8F8FB;
+    color: #30364A;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Focus Effect */
+
+.preorder-page input:focus,
+.preorder-page select:focus,
+.preorder-page textarea:focus {
+    border-color: #747D9C;
+    background: #FFFFFF;
+
+    box-shadow: 0 0 0 3px rgba(116, 125, 156, 0.13);
+}
+
+/* Placeholder */
+
+.preorder-page input::placeholder,
+.preorder-page textarea::placeholder {
+    color: #A0A4B4;
+}
+
+/* Textarea */
+
+.preorder-page textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* =========================
+   ADD-ONS / CHECKBOXES
+========================= */
+
+/* Add-ons heading */
+
+.preorder-page form > label[for="quantity"] {
+    margin-top: 22px;
+}
+
+/* Checkbox inputs */
+
+.preorder-page input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin: 10px 8px 10px 2px;
+
+    accent-color: #514B70;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+/* Add-on labels */
+
+.preorder-page input[type="checkbox"] + label {
+    display: inline-block;
+    margin: 5px 15px 5px 0;
+
+    color: #515970;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* =========================
+   VALIDATION ERRORS
+========================= */
+
+.preorder-page form p {
+    color: #D9534F;
+    font-size: 12px;
+    margin: 3px 0 5px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.preorder-page button {
+    padding: 12px 24px;
+    margin-top: 22px;
+    margin-right: 10px;
+
+    border: none;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 650;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Place Order */
+
+.preorder-page button[type="submit"] {
+    background: linear-gradient(
+        120deg,
+        #414C70,
+        #514B70
+    );
+
+    color: #FFFFFF;
+    box-shadow: 0 5px 12px rgba(65, 76, 112, 0.2);
+}
+
+.preorder-page button[type="submit"]:hover {
+    background: #343B59;
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 18px rgba(52, 59, 89, 0.25);
+}
+
+/* Reset Button */
+
+.preorder-page button[type="reset"] {
+    background: #FCEDE8;
+    color: #A75E54;
+    border: 1px solid #F0D4CC;
+}
+
+.preorder-page button[type="reset"]:hover {
+    background: #E78B78;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 650px) {
+
+    .preorder-page {
+        padding: 15px;
+    }
+
+    .preorder-page section {
+        padding: 22px;
+    }
+
+    .preorder-page h2 {
+        font-size: 23px;
+        margin: -22px -22px 25px;
+        padding: 20px 10px;
+    }
+
+    .preorder-page button {
+        padding: 11px 18px;
+        margin-right: 5px;
+    }
+
+    .preorder-page input[type="checkbox"] + label {
+        margin-right: 5px;
+    }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .preorder-page *,
+    .preorder-page *::before,
+    .preorder-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

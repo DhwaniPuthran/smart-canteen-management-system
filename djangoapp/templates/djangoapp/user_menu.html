@@ -1,0 +1,55 @@
+
+{% extends 'djangoapp/base.html' %}
+{% load static %}
+
+{% block title %}Canteen Menu | Smart Canteen{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'djangoapp/user_menu.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="menu-container">
+
+    <div class="menu-heading">
+        <h2>Our Canteen Menu</h2>
+        <p>Explore the latest menu uploaded by the canteen administrator.</p>
+    </div>
+
+    <div class="menu-list">
+
+        {% for doc in documents %}
+
+            <div class="menu-card">
+
+                <div class="menu-icon">📄</div>
+
+                <div class="menu-details">
+                    <h3>{{ doc.title }}</h3>
+                    <p>Uploaded on: {{ doc.uploaded_at|date:"d M Y" }}</p>
+                </div>
+
+                <div class="menu-actions">
+                    <a href="{{ doc.uploaded_file.url }}" target="_blank">
+                        View Menu
+                    </a>
+
+                    <a href="{{ doc.uploaded_file.url }}" download>
+                        Download
+                    </a>
+                </div>
+
+            </div>
+
+        {% empty %}
+            <div class="empty-menu">
+                <h3>No Menu Available</h3>
+                <p>The administrator has not uploaded a menu yet. Please check back later!</p>
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

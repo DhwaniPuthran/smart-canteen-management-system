@@ -1,0 +1,80 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Admin | Smart Canteen{% endblock %}</title>
+
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="{% static 'djangoapp/admin.css' %}">
+    <link rel="stylesheet" href="{% static 'djangoapp/index.css' %}">
+
+    <!-- Page-specific CSS -->
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+
+<body>
+
+    <header>
+
+        <!-- Logo, Title and Logout -->
+        <div class="header-top">
+
+            <div class="logo-container">
+
+                <img src="{% static 'djangoapp/logo1.png' %}"
+                     alt="Smart Canteen Logo"
+                     class="logo">
+
+                <h1>Smart Canteen - Admin Panel</h1>
+
+            </div>
+
+            <!-- Logout Button -->
+            <form action="{% url 'logout' %}" method="POST" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+
+        </div>
+
+        <!-- Tagline -->
+        <p class="p1">Manage Your Smart Canteen!</p>
+
+        <!-- Navigation -->
+        <nav class="main_nav">
+            <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+            <a href="{% url 'manage_categories' %}">Categories</a>
+            <a href="{% url 'upload' %}">Upload Menu</a>
+            <a href="{% url 'manage_food_items' %}">Food Items</a>
+            <a href="{% url 'manage_orders' %}">Orders</a>
+            <a href="{% url 'manage_feedback' %}">Feedback</a>
+        </nav>
+
+    </header>
+
+    <hr>
+
+    <!-- Main Content -->
+    {% block content %}
+    {% endblock %}
+
+    <hr>
+
+    <!-- Footer -->
+    <footer>
+        <p>@2026 Django Lab | Admin Panel</p>
+    </footer>
+
+    <!-- Page-specific JavaScript -->
+    {% block extra_js %}
+    {% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+/* Main Orders Page */
+.orders-page {
+    width: 95%;
+    max-width: 1400px;
+    margin: 35px auto;
+    padding: 25px;
+    background: #FFFFFF;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(52, 59, 89, 0.08);
+}
+
+/* Page Heading */
+.orders-page h2 {
+    text-align: center;
+    color: #FFFFFF;
+    background: linear-gradient(120deg, #343B59, #514B70);
+    padding: 22px;
+    margin: 0 0 25px;
+    border-radius: 13px;
+    font-size: 27px;
+    letter-spacing: 0.5px;
+}
+
+/* Table Scroll Container */
+.orders-table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid #E2E3ED;
+}
+
+/* Table */
+.orders-page table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+    background: #FFFFFF;
+}
+
+/* Table Heading */
+.orders-page th {
+    background: #414C70;
+    color: #FFFFFF;
+    padding: 15px 12px;
+    text-align: center;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* Table Cells */
+.orders-page td {
+    padding: 14px 12px;
+    text-align: center;
+    color: #30364A;
+    font-size: 14px;
+    border-bottom: 1px solid #E8E8F0;
+}
+
+/* Alternate Row Colors */
+.orders-page tr:nth-child(even) {
+    background: #F7F7FA;
+}
+
+/* Hover Effect */
+.orders-page tbody tr:hover,
+.orders-page table tr:hover {
+    background: #FCEDE8;
+    transition: 0.3s ease;
+}
+
+/* Action Forms */
+.orders-page td form {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Action Buttons */
+.orders-page button {
+    border: none;
+    padding: 9px 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+/* Delete Button */
+.orders-page .delete-btn {
+    background: #FCE5E2;
+    color: #B94D48;
+}
+
+.orders-page .delete-btn:hover {
+    background: #D95D59;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* Update Button */
+.orders-page .update-btn {
+    background: #E9E6F3;
+    color: #514B70;
+}
+
+.orders-page .update-btn:hover {
+    background: #514B70;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* Empty Message */
+.orders-page .empty-message {
+    padding: 30px;
+    color: #747B91;
+    font-size: 16px;
+    font-style: italic;
+    text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .orders-page {
+        width: 96%;
+        padding: 12px;
+        margin: 20px auto;
+    }
+
+    .orders-page h2 {
+        font-size: 22px;
+        padding: 17px;
+    }
+}

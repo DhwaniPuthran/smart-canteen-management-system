@@ -1,0 +1,43 @@
+{% extends 'djangoapp/base.html' %} {% load static %} 
+{% block title %}Menu{% endblock %} {% block extra_css %}
+<link rel="stylesheet" href="{% static 'djangoapp/Menu.css' %}" />
+{% endblock %} {% block content %}
+
+<main class="menu-page">
+  <section class="menu-heading">
+    <h2>Our Menu</h2>
+    <p>Explore our delicious food options</p>
+  </section>
+
+  <section class="menu-table-section">
+    <table>
+      <thead>
+        <tr>
+          <th>Food Item</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Availability</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Masala Dosa</td>
+          <td>Breakfast</td>
+          <td>₹60</td>
+          <td><span class="available">Available</span></td>
+        </tr>
+
+        <tr>
+          <td>Veg Sandwich</td>
+          <td>Snacks</td>
+          <td>₹50</td>
+          <td><span class="available">Available</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <button>Download/View Menu</button>
+  </section>
+</main>
+
+{% endblock %}

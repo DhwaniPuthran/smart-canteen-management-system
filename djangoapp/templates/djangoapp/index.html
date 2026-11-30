@@ -1,0 +1,46 @@
+{% extends 'djangoapp/base.html' %}
+{% load static %}
+
+{% block title %}Home Page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'djangoapp/index1.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="home-page">
+
+    <section id="welcome">
+        <h2>Welcome to Smart Canteen</h2>
+        <p>
+            Order your favourite food in advance and
+            collect it at your preferred pickup time.
+        </p>
+    </section>
+
+    <section id="how-it-works">
+        <h2>How It Works</h2>
+        <ol>
+            <li>Browse the menu</li>
+            <li>Select your food</li>
+            <li>Choose pickup time</li>
+            <li>Collect your order</li>
+        </ol>
+    </section>
+
+    <main>
+        <article>
+            <h2>Why Use Smart Canteen?</h2>
+            <p>Reduce waiting time and make food ordering easier.</p>
+        </article>
+
+        <aside>
+            <h3>Today's Special</h3>
+            <p>Masala Dosa + Coffee - ₹90</p>
+        </aside>
+    </main>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'djangoapp/base.html' %}
+{% load static %}
+
+{% block title %}Submit Feedback{% endblock %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'djangoapp/feedback.css' %}">
+{% endblock %}
+{% block content %}
+
+<main class="feedback-page">
+
+    <h2>Share Your Feedback</h2>
+
+    <p>Order #{{ order.id }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="{{ form.rating.id_for_label }}">
+                Rate Your Experience
+            </label>
+            {{ form.rating }}
+            {{ form.rating.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.comments.id_for_label }}">
+                Your Comments
+            </label>
+            {{ form.comments }}
+            {{ form.comments.errors }}
+        </div>
+
+        <button type="submit">Submit Feedback</button>
+
+        <a href="{% url 'your_order' %}">Cancel</a>
+
+    </form>
+
+</main>
+
+{% endblock %}

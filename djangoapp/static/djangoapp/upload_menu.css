@@ -1,0 +1,141 @@
+
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(45, 45, 100, 0.10);
+}
+
+/* Main headings */
+.container h2 {
+    color: #34316f;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* Upload form */
+.container form {
+    background: #f5f4ff;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e1defa;
+}
+
+.container form p {
+    margin-bottom: 18px;
+    color: #393765;
+    font-weight: 500;
+}
+
+/* Input fields */
+.container input[type="text"],
+.container input[type="file"],
+.container textarea,
+.container select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #d5d2ed;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.container input:focus,
+.container textarea:focus,
+.container select:focus {
+    outline: none;
+    border-color: #7065c9;
+    box-shadow: 0 0 5px rgba(112, 101, 201, 0.25);
+}
+
+/* Upload button */
+.container button {
+    background: linear-gradient(135deg, #5146a5, #7770d6);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.container button:hover {
+    background: linear-gradient(135deg, #39317f, #5c53bb);
+    transform: translateY(-2px);
+}
+
+/* Divider */
+.container hr {
+    border: none;
+    border-top: 1px solid #e5e3f2;
+    margin: 35px 0;
+}
+
+/* Uploaded menu cards */
+.document {
+    background: #f8f7ff;
+    border: 1px solid #e5e2f7;
+    border-left: 4px solid #7065c9;
+    padding: 18px 20px;
+    border-radius: 10px;
+    margin: 15px 0;
+    color: #55516f;
+    line-height: 1.8;
+    transition: 0.3s;
+}
+
+.document:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(70, 60, 140, 0.10);
+}
+
+.document strong {
+    color: #34316f;
+    font-size: 17px;
+}
+
+/* View / Download link */
+.document a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #5c50b5;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.document a:hover {
+    color: #342b83;
+    text-decoration: underline;
+}
+
+/* Empty message */
+.container > p {
+    color: #77748c;
+    background: #f8f7ff;
+    padding: 18px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .container {
+        margin: 20px 12px;
+        padding: 20px;
+    }
+
+    .container h2 {
+        font-size: 21px;
+    }
+
+    .container form {
+        padding: 18px;
+    }
+}

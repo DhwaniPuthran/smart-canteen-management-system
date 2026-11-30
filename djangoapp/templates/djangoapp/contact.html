@@ -1,0 +1,66 @@
+
+{% extends 'djangoapp/base.html' %}
+{% load static %}
+
+{% block title %}Contact Us | Smart Canteen{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'djangoapp/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<main class="contact-page">
+
+    <section class="contact-header">
+        <h1>Contact Us</h1>
+        <p>We're always happy to help you!</p>
+    </section>
+
+    <section class="contact-container">
+
+        <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <h3>Our Location</h3>
+            <p>CHRIST University, Central Campus</p>
+            <p>Bangalore, Karnataka</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <h3>Phone Number</h3>
+            <p>+91 12345 40404</p>
+            <p>Monday - Saturday</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <h3>Email Address</h3>
+            <p>canteen@example.com</p>
+            <p>We reply as soon as possible.</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">🕒</div>
+            <h3>Working Hours</h3>
+            <p>Monday - Saturday</p>
+            <p>8:00 AM - 6:00 PM</p>
+        </div>
+
+    </section>
+
+    <section class="contact-message">
+        <h2>Need Assistance?</h2>
+        <p>
+            Have questions about food availability, pre-orders,
+            payments or cancellations?
+        </p>
+        <p>
+            Feel free to contact our canteen staff using the
+            contact details provided above.
+        </p>
+    </section>
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,277 @@
+/* =========================
+   HOME PAGE
+========================= */
+
+.home-page {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 15px 20px 40px;
+    color: #30364A;
+}
+
+/* =========================
+   WELCOME SECTION
+========================= */
+
+.home-page #welcome {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background: linear-gradient(
+        125deg,
+        #343B59,
+        #414C70,
+        #514B70
+    );
+
+    color: white;
+    text-align: center;
+
+    padding: 85px 30px;
+    border-radius: 22px;
+    margin-bottom: 35px;
+
+    box-shadow: 0 12px 30px rgba(52, 59, 89, 0.18);
+}
+
+/* Decorative circles */
+
+.home-page #welcome::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 35px solid rgba(255,255,255,0.07);
+    border-radius: 50%;
+    top: -150px;
+    left: 5%;
+    z-index: -1;
+}
+
+.home-page #welcome::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: rgba(233,161,143,0.15);
+    border-radius: 50%;
+    bottom: -120px;
+    right: 8%;
+    z-index: -1;
+}
+
+.home-page #welcome h2 {
+    color: #FFFFFF;
+    font-size: 40px;
+    font-weight: 750;
+    margin-bottom: 18px;
+    letter-spacing: -0.5px;
+}
+
+.home-page #welcome p {
+    color: #E0E3EF;
+    font-size: 18px;
+    max-width: 750px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+/* =========================
+   HOW IT WORKS
+========================= */
+
+.home-page #how-it-works {
+    text-align: center;
+    padding: 30px 10px;
+    margin-bottom: 30px;
+}
+
+.home-page #how-it-works h2 {
+    color: #343B59;
+    font-size: 29px;
+    margin-bottom: 28px;
+    font-weight: 700;
+}
+
+.home-page #how-it-works ol {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 0;
+    counter-reset: none;
+}
+
+.home-page #how-it-works li {
+    list-style-position: inside;
+    flex: 1;
+    min-width: 190px;
+
+    padding: 24px 15px;
+    background: #FFFFFF;
+
+    border: 1px solid #E1E2EC;
+    border-bottom: 4px solid #747D9C;
+    border-radius: 14px;
+
+    color: #414C70;
+    font-size: 15px;
+    font-weight: 600;
+
+    box-shadow: 0 5px 18px rgba(52,59,89,0.06);
+
+    transition: all 0.3s ease;
+}
+
+.home-page #how-it-works li:hover {
+    transform: translateY(-7px);
+    border-bottom-color: #E78B78;
+    background: #FFFFFF;
+
+    box-shadow: 0 12px 25px rgba(52,59,89,0.12);
+}
+
+/* =========================
+   BOTTOM CONTENT CARDS
+========================= */
+
+.home-page main {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+
+    width: 100%;
+    padding: 20px 0;
+    margin: 0;
+
+    min-height: auto;
+}
+
+/* Common card styling */
+
+.home-page article,
+.home-page aside {
+    flex: 1;
+    min-width: 0;
+    min-height: 190px;
+
+    padding: 32px;
+    border-radius: 18px;
+
+    transition: all 0.3s ease;
+}
+
+/* Why use Smart Canteen */
+
+.home-page article {
+    background: #FFFFFF;
+    border: 1px solid #E2E3ED;
+
+    box-shadow: 0 8px 25px rgba(52,59,89,0.07);
+}
+
+.home-page article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 30px rgba(52,59,89,0.13);
+}
+
+.home-page article h2 {
+    color: #414C70;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.home-page article p {
+    color: #626A80;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Today's Special */
+
+.home-page aside {
+    background: linear-gradient(
+        135deg,
+        #FCEDE8,
+        #F8E3DE
+    );
+
+    border: 1px solid #F0D4CC;
+    border-left: 5px solid #E78B78;
+
+    box-shadow: 0 8px 25px rgba(52,59,89,0.06);
+}
+
+.home-page aside:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 30px rgba(52,59,89,0.12);
+}
+
+.home-page aside h3 {
+    color: #A75E54;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.home-page aside p {
+    color: #66545A;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 750px) {
+
+    .home-page {
+        padding: 15px;
+    }
+
+    .home-page #welcome {
+        padding: 60px 20px;
+    }
+
+    .home-page #welcome h2 {
+        font-size: 29px;
+    }
+
+    .home-page #welcome p {
+        font-size: 15px;
+    }
+
+    .home-page #how-it-works ol {
+        flex-direction: column;
+    }
+
+    .home-page #how-it-works li {
+        width: 100%;
+    }
+
+    .home-page main {
+        flex-direction: column;
+    }
+
+    .home-page article,
+    .home-page aside {
+        width: 100%;
+    }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .home-page *,
+    .home-page *::before,
+    .home-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
