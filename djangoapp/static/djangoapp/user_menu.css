@@ -1,0 +1,209 @@
+
+/* ==============================
+   USER MENU PAGE
+================================= */
+
+.menu-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+/* Page Heading */
+.menu-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.menu-heading h2 {
+    font-size: 32px;
+    color: #34345c;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.menu-heading p {
+    color: #77788f;
+    font-size: 15px;
+}
+
+/* Menu List */
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* Menu Card */
+.menu-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 16px;
+    border: 1px solid #e5e4f2;
+    box-shadow: 0 5px 18px rgba(70, 65, 120, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(70, 65, 120, 0.13);
+}
+
+/* Menu Icon */
+.menu-icon {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    background: #f0efff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 28px;
+}
+
+/* Menu Details */
+.menu-details {
+    flex: 1;
+}
+
+.menu-details h3 {
+    color: #35345c;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.menu-details p {
+    color: #88889c;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Buttons */
+.menu-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-actions a {
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+/* View Menu Button */
+.menu-actions a:first-child {
+    background: #5b5a94;
+    color: white;
+}
+
+.menu-actions a:first-child:hover {
+    background: #454477;
+}
+
+/* Download Button */
+.menu-actions a:last-child {
+    background: #f0efff;
+    color: #55548a;
+    border: 1px solid #dcdaf5;
+}
+
+.menu-actions a:last-child:hover {
+    background: #e2dfff;
+}
+
+/* Empty Menu */
+.empty-menu {
+    text-align: center;
+    background: #f8f7ff;
+    padding: 50px 25px;
+    border-radius: 15px;
+    border: 1px dashed #c9c6e6;
+}
+
+.empty-menu h3 {
+    color: #464574;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.empty-menu p {
+    color: #88889c;
+    font-size: 15px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .menu-container {
+        width: 95%;
+        padding: 10px;
+        margin: 30px auto;
+    }
+
+    .menu-heading h2 {
+        font-size: 26px;
+    }
+
+    .menu-card {
+        flex-wrap: wrap;
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .menu-details {
+        min-width: 180px;
+    }
+
+    .menu-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .menu-actions a {
+        flex: 1;
+        text-align: center;
+    }
+}
+
+/* Small Mobile Screens */
+@media (max-width: 480px) {
+
+    .menu-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .menu-icon {
+        width: 50px;
+        height: 50px;
+        min-width: 50px;
+        font-size: 24px;
+    }
+
+    .menu-details h3 {
+        font-size: 18px;
+    }
+
+    .menu-actions {
+        flex-direction: column;
+    }
+
+    .menu-actions a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

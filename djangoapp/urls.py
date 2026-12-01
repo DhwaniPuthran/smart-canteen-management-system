@@ -39,6 +39,7 @@ urlpatterns = [
 
     path('admin-dashboard/', views.admin_dashboard, name='admin_dashboard'),
     path('user-dashboard/', views.user_dashboard, name='user_dashboard'),
+    path('manage-profile/', views.manage_profile, name='manage_profile'),
 
     # 29-11-2026
     path('admin-categories/', views.manage_categories, name='manage_categories'),

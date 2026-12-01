@@ -1,0 +1,58 @@
+{% extends 'djangoapp/base.html' %}
+{% load static %}
+
+{% block title %}Manage Profile{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'djangoapp/manage_profile.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="profile-page">
+
+    <h2>Manage Profile Image</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <div class="profile-image-preview">
+        {% if student.profile_image %}
+            <img src="{{ student.profile_image.url }}"
+                 alt="Profile Image"
+                 width="160"
+                 height="160"
+                 style="object-fit: cover; border-radius: 50%;">
+        {% else %}
+            <p>No profile image uploaded.</p>
+        {% endif %}
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label for="profile_image">Choose Profile Image</label>
+        <input type="file"
+               name="profile_image"
+               id="profile_image"
+               accept="image/*"
+               required>
+
+        <button type="submit" name="upload_image">
+            Upload / Update Image
+        </button>
+    </form>
+
+    {% if student.profile_image %}
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" name="remove_image">
+                Remove Profile Image
+            </button>
+        </form>
+    {% endif %}
+
+</main>
+{% endblock %}

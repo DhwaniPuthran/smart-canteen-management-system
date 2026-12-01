@@ -1,0 +1,114 @@
+
+/* MANAGE PROFILE PAGE */
+
+.profile-page {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 5px 22px rgba(70, 65, 120, 0.12);
+    text-align: center;
+}
+
+.profile-page h2 {
+    color: #514b7d;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+/* PROFILE IMAGE PREVIEW */
+
+.profile-image-preview {
+    margin: 25px auto;
+}
+
+.profile-image-preview img {
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #d9d5ee;
+    box-shadow: 0 4px 12px rgba(70, 65, 120, 0.15);
+}
+
+.profile-image-preview p {
+    color: #77738f;
+    font-size: 15px;
+    margin: 20px 0;
+}
+
+/* UPLOAD FORM */
+
+.profile-page form {
+    margin-top: 22px;
+}
+
+.profile-page label {
+    display: block;
+    color: #514b7d;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.profile-page input[type="file"] {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto 20px;
+    padding: 12px;
+    border: 1px solid #d5d0e8;
+    border-radius: 9px;
+    background: #f8f7fc;
+    color: #514b7d;
+}
+
+/* BUTTONS */
+
+.profile-page button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 9px;
+    background: #716b9e;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.profile-page button:hover {
+    background: #554f83;
+    transform: translateY(-2px);
+}
+
+.profile-page form:last-child button {
+    background: #a66c83;
+}
+
+.profile-page form:last-child button:hover {
+    background: #8d526a;
+}
+
+/* MESSAGES */
+
+.profile-page p {
+    line-height: 1.6;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+    .profile-page {
+        margin: 25px 15px;
+        padding: 25px 18px;
+    }
+
+    .profile-page h2 {
+        font-size: 23px;
+    }
+
+    .profile-page input[type="file"] {
+        max-width: 100%;
+    }
+}

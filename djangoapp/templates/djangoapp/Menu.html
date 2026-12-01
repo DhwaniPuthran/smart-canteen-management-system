@@ -1,43 +1,62 @@
-{% extends 'djangoapp/base.html' %} {% load static %} 
-{% block title %}Menu{% endblock %} {% block extra_css %}
-<link rel="stylesheet" href="{% static 'djangoapp/Menu.css' %}" />
-{% endblock %} {% block content %}
+
+{% extends 'djangoapp/base.html' %}
+{% load static %}
+
+{% block title %}Menu{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'djangoapp/Menu.css' %}">
+{% endblock %}
+
+{% block content %}
 
 <main class="menu-page">
-  <section class="menu-heading">
-    <h2>Our Menu</h2>
-    <p>Explore our delicious food options</p>
-  </section>
 
-  <section class="menu-table-section">
-    <table>
-      <thead>
-        <tr>
-          <th>Food Item</th>
-          <th>Category</th>
-          <th>Price</th>
-          <th>Availability</th>
-        </tr>
-      </thead>
+    <section class="menu-heading">
+        <h2>Our Menu</h2>
+        <p>Explore our delicious food options</p>
+    </section>
 
-      <tbody>
-        <tr>
-          <td>Masala Dosa</td>
-          <td>Breakfast</td>
-          <td>₹60</td>
-          <td><span class="available">Available</span></td>
-        </tr>
+    <section class="menu-table-section">
+        <table>
+            <thead>
+                <tr>
+                    <th>Food Item</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Availability</th>
+                </tr>
+            </thead>
 
-        <tr>
-          <td>Veg Sandwich</td>
-          <td>Snacks</td>
-          <td>₹50</td>
-          <td><span class="available">Available</span></td>
-        </tr>
-      </tbody>
-    </table>
-    <button>Download/View Menu</button>
-  </section>
+            <tbody>
+
+                {% for item in food_items %}
+                <tr>
+                    <td>{{ item.name }}</td>
+
+                    <td>{{ item.category.name }}</td>
+
+                    <td>₹{{ item.price }}</td>
+
+                    <td>
+                        {% if item.is_available %}
+                            <span class="available">Available</span>
+                        {% else %}
+                            <span class="unavailable">Unavailable</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="4">No food items available currently.</td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </section>
+
 </main>
 
 {% endblock %}

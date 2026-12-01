@@ -35,7 +35,11 @@ from .forms import FoodItemForm
 from django.http import HttpResponse
 
 def Menu(request):
-    return render(request,"djangoapp/Menu.html")
+    food_items = FoodItem.objects.all()
+
+    return render(request, 'djangoapp/Menu.html', {
+        'food_items': food_items
+    })
 
 @login_required
 def pre_order(request):
@@ -530,6 +534,53 @@ def delete_food_item(request, id):
 def user_dashboard(request):
     return render(request, 'djangoapp/index.html')
 
+# User Profile Image Management
+@login_required
+def manage_profile(request):
+
+    student = get_object_or_404(
+        Student,
+        user=request.user
+    )
+
+    if request.method == 'POST':
+
+        if 'upload_image' in request.POST:
+
+            if 'profile_image' in request.FILES:
+
+                student.profile_image = request.FILES['profile_image']
+                student.save()
+
+                messages.success(
+                    request,
+                    "Profile image uploaded successfully!"
+                )
+
+            else:
+                messages.error(
+                    request,
+                    "Please select an image to upload."
+                )
+
+        elif 'remove_image' in request.POST:
+
+            if student.profile_image:
+                student.profile_image.delete(save=False)
+                student.profile_image = None
+                student.save()
+
+                messages.success(
+                    request,
+                    "Profile image removed successfully!"
+                )
+        return redirect('manage_profile')
+
+    return render(
+        request,
+        'djangoapp/manage_profile.html',
+        {'student': student}
+    )
 
 def contact(request):
     return render(request, 'djangoapp/contact.html')
