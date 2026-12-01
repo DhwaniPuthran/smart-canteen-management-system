@@ -23,30 +23,57 @@
                 <label for="student_id">Student ID:</label>
                 <input type="text" name="student_id" value="{{ student_id }}" readonly id="student_id" placeholder="Enter Your ID!!">
                 <p id="student_id_error" style="color: red;font-size: 12px; margin-top: 1px;"></p>
+                                
+                <label>Select Food Items:</label>
 
-                <label for="food">Select Food:</label>
+                <div id="food-container">
 
-                <select id="food" name="food" required>
-                    <option selected disabled value="">
-                        --Select Category and Food--
-                    </option>
+                    <div class="food-row">
 
-                    {% regroup food_items by category as category_list %}
+                        <select name="food[]" class="food-select" required>
+                            <option value="" selected disabled>
+                                --Select Category and Food--
+                            </option>
 
-                    {% for category in category_list %}
-                        <optgroup label="{{ category.grouper.name }}">
+                            {% regroup food_items by category as category_list %}
 
-                            {% for item in category.list %}
-                                <option value="{{ item.id }}">
-                                    {{ item.name }} - ₹{{ item.price }}
-                                </option>
+                            {% for category in category_list %}
+                                <optgroup label="{{ category.grouper.name }}">
+
+                                    {% for item in category.list %}
+                                        <option value="{{ item.id }}"
+                                                data-price="{{ item.price }}">
+                                            {{ item.name }} - ₹{{ item.price }}
+                                        </option>
+                                    {% endfor %}
+
+                                </optgroup>
                             {% endfor %}
 
-                        </optgroup>
-                    {% empty %}
-                        <option disabled>No food items available</option>
-                    {% endfor %}
-                </select>
+                        </select>
+
+                        <input type="number"
+                            name="quantity[]"
+                            class="food-quantity"
+                            min="1"
+                            value="1"
+                            placeholder="Quantity"
+                            required>
+
+                        <button type="button" onclick="removeFood(this)">
+                            Remove
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p id="food_error" style="color:red;font-size:12px;"></p>
+
+                <button type="button" onclick="addFood()">
+                    + Add Another Food
+                </button>
+
                 <p id="food_error" style="color: red;font-size: 12px; margin-top: 1px;"></p>
 
                 <label>Add-ons:</label>
@@ -59,10 +86,6 @@
 
                 <input type="checkbox" id="fries" name="fries" value="fries">
                 <label for="fries">French Fries (Rs.100)</label>
-
-                <label for="quantity">Quantity:</label>
-                <input type="number" name="quantity" id="quantity" placeholder="Enter Quantity!!">
-                <p id="quantity_error" style="color: red;font-size: 12px; margin-top: 1px;"></p>
 
                 <label for="pickup">Pickup Time:</label>
                 <input type="time" id="pickup" name="pickup">

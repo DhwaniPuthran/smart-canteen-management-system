@@ -53,14 +53,7 @@
                     </td>
 
                     <td>
-                        {% for item in order.items.all %}
-                            {% if item.cheese %}Cheese<br>{% endif %}
-                            {% if item.sauce %}Sauce<br>{% endif %}
-                            {% if item.fries %}Fries<br>{% endif %}
-                            {% if not item.cheese and not item.sauce and not item.fries %}
-                                None
-                            {% endif %}
-                        {% endfor %}
+                        {{ order.addons_display }}
                     </td>
 
                     <td>{{ order.pickup_time|time:"h:i A" }}</td>

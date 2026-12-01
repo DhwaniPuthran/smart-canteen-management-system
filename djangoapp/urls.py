@@ -9,7 +9,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('', views.index,name='index'),
     path('Menu/', views.Menu),
-    path('pre_order/', views.pre_order),
+    path('pre_order/', views.pre_order, name='pre_order'),
     path('add_student/', views.add_student, name='add_student'),
     path('your_order/', views.your_order, name='your_order'),
     path('delete_order/<int:id>/', views.delete_order, name='delete_order'),

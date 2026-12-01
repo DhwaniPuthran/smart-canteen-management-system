@@ -354,3 +354,34 @@ footer p {
         transition: none !important;
     }
 }
+
+.messages-container {
+    width: 90%;
+    max-width: 750px;
+    margin: 15px auto;
+}
+
+.alert-message {
+    padding: 12px 18px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.alert-message.success {
+    background: #eee9f7;
+    color: #514477;
+    border-left: 4px solid #7865a8;
+}
+
+.alert-message.error {
+    background: #fce8e8;
+    color: #a83232;
+    border-left: 4px solid #d9534f;
+}
+
+.alert-message.warning {
+    background: #fff3cd;
+    color: #856404;
+    border-left: 4px solid #e0ad35;
+}

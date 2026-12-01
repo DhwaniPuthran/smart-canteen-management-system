@@ -1,137 +1,249 @@
-/* Main Orders Page */
+/* ================================
+   YOUR ORDERS PAGE
+================================ */
+
 .orders-page {
     width: 95%;
-    max-width: 1400px;
-    margin: 35px auto;
-    padding: 25px;
-    background: #FFFFFF;
+    max-width: 1500px;
+    margin: 40px auto;
+    padding: 25px 30px;
+    background: #ffffff;
     border-radius: 18px;
-    box-shadow: 0 5px 20px rgba(52, 59, 89, 0.08);
+    box-shadow: 0 5px 25px rgba(55, 48, 100, 0.08);
+    font-family: "Segoe UI", Arial, sans-serif;
 }
 
-/* Page Heading */
+/* Page heading */
 .orders-page h2 {
+    color: #37305f;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 25px;
     text-align: center;
-    color: #FFFFFF;
-    background: linear-gradient(120deg, #343B59, #514B70);
-    padding: 22px;
-    margin: 0 0 25px;
-    border-radius: 13px;
-    font-size: 27px;
-    letter-spacing: 0.5px;
+    position: relative;
 }
 
-/* Table Scroll Container */
+.orders-page h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: #8b82c8;
+    border-radius: 10px;
+    margin: 10px auto 0;
+}
+
+/* Table wrapper */
 .orders-table-container {
     width: 100%;
     overflow-x: auto;
     border-radius: 12px;
-    border: 1px solid #E2E3ED;
+    border: 1px solid #e5e1f2;
 }
 
 /* Table */
-.orders-page table {
+.orders-table-container table {
     width: 100%;
-    min-width: 1100px;
+    min-width: 1250px;
     border-collapse: collapse;
-    background: #FFFFFF;
+    background: #ffffff;
 }
 
-/* Table Heading */
-.orders-page th {
-    background: #414C70;
-    color: #FFFFFF;
-    padding: 15px 12px;
-    text-align: center;
-    font-size: 14px;
-    white-space: nowrap;
+/* Table heading */
+.orders-table-container thead {
+    background: #51467e;
+    color: #ffffff;
 }
 
-/* Table Cells */
-.orders-page td {
-    padding: 14px 12px;
-    text-align: center;
-    color: #30364A;
-    font-size: 14px;
-    border-bottom: 1px solid #E8E8F0;
-}
-
-/* Alternate Row Colors */
-.orders-page tr:nth-child(even) {
-    background: #F7F7FA;
-}
-
-/* Hover Effect */
-.orders-page tbody tr:hover,
-.orders-page table tr:hover {
-    background: #FCEDE8;
-    transition: 0.3s ease;
-}
-
-/* Action Forms */
-.orders-page td form {
-    margin: 0;
-    padding: 0;
-    border: none;
-    background: transparent;
-    box-shadow: none;
-}
-
-/* Action Buttons */
-.orders-page button {
-    border: none;
-    padding: 9px 15px;
-    border-radius: 7px;
+.orders-table-container th {
+    padding: 16px 13px;
     font-size: 13px;
     font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+}
+
+/* Table body */
+.orders-table-container td {
+    padding: 15px 12px;
+    text-align: center;
+    font-size: 13.5px;
+    color: #45415c;
+    border-bottom: 1px solid #eeeaf5;
+    vertical-align: middle;
+    line-height: 1.8;
+}
+
+/* Alternate row colors */
+.orders-table-container tbody tr:nth-child(even) {
+    background: #f8f7fc;
+}
+
+/* Hover effect */
+.orders-table-container tbody tr:hover {
+    background: #efedf8;
+    transition: background 0.2s ease;
+}
+
+/* Order ID */
+.orders-table-container td:first-child {
+    font-weight: 700;
+    color: #6255a0;
+}
+
+/* Food items */
+.orders-table-container td:nth-child(4) {
+    font-weight: 600;
+    color: #51467e;
+}
+
+/* Add-ons */
+.orders-table-container td:nth-child(6) {
+    color: #7668a8;
+}
+
+/* Status */
+.orders-table-container td:nth-child(9) {
+    font-weight: 600;
     white-space: nowrap;
 }
 
-/* Delete Button */
-.orders-page .delete-btn {
-    background: #FCE5E2;
-    color: #B94D48;
+/* Total amount */
+.orders-table-container td:nth-child(10) {
+    font-weight: 700;
+    color: #39315f;
+    white-space: nowrap;
 }
 
-.orders-page .delete-btn:hover {
-    background: #D95D59;
-    color: #FFFFFF;
+/* ================================
+   ACTION BUTTONS
+================================ */
+
+/* Update button */
+.update-btn {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #7467a9;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.update-btn:hover {
+    background: #574b87;
     transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(87, 75, 135, 0.2);
 }
 
-/* Update Button */
-.orders-page .update-btn {
-    background: #E9E6F3;
-    color: #514B70;
+/* Delete button */
+.delete-btn {
+    padding: 8px 14px;
+    background: #d96b78;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
 }
 
-.orders-page .update-btn:hover {
-    background: #514B70;
-    color: #FFFFFF;
+.delete-btn:hover {
+    background: #bd4f60;
     transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(189, 79, 96, 0.2);
 }
 
-/* Empty Message */
-.orders-page .empty-message {
-    padding: 30px;
-    color: #747B91;
-    font-size: 16px;
-    font-style: italic;
-    text-align: center;
+/* Feedback link */
+.orders-table-container td:nth-child(13) a {
+    display: inline-block;
+    padding: 8px 12px;
+    background: #e9e5f7;
+    color: #574b87;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    white-space: nowrap;
 }
 
-/* Responsive Design */
+.orders-table-container td:nth-child(13) a:hover {
+    background: #d5cdef;
+    color: #3e346f;
+}
+
+/* Not available feedback */
+.orders-table-container td:nth-child(13) {
+    color: #9993ae;
+    font-size: 12px;
+}
+
+/* Delete form */
+.orders-table-container td form {
+    margin: 0;
+}
+
+/* Empty orders message */
+.empty-message {
+    text-align: center !important;
+    padding: 35px !important;
+    color: #8a84a3 !important;
+    font-size: 15px !important;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
 @media (max-width: 768px) {
+
     .orders-page {
         width: 96%;
-        padding: 12px;
         margin: 20px auto;
+        padding: 18px;
+        border-radius: 12px;
     }
 
     .orders-page h2 {
-        font-size: 22px;
-        padding: 17px;
+        font-size: 24px;
     }
+
+    .orders-table-container th,
+    .orders-table-container td {
+        padding: 11px 9px;
+        font-size: 12px;
+    }
+
+    .update-btn,
+    .delete-btn {
+        padding: 7px 10px;
+        font-size: 11px;
+    }
+}
+
+/* ================================
+   SCROLLBAR
+================================ */
+
+.orders-table-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.orders-table-container::-webkit-scrollbar-track {
+    background: #f1eff8;
+    border-radius: 10px;
+}
+
+.orders-table-container::-webkit-scrollbar-thumb {
+    background: #b4acd5;
+    border-radius: 10px;
+}
+
+.orders-table-container::-webkit-scrollbar-thumb:hover {
+    background: #8479b5;
 }

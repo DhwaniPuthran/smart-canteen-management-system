@@ -15,6 +15,7 @@ from .forms import (
     FoodItemForm,
     FeedbackForm
 )
+from django.db import transaction
 from django.db.models import Sum, F, DecimalField
 from decimal import Decimal
 from .forms import SignupForm
@@ -49,14 +50,16 @@ def pre_order(request):
     )
 
     food_items = FoodItem.objects.filter(
-    is_available=True).select_related('category').order_by('category__name', 'name')
+        is_available=True
+    ).select_related('category').order_by(
+        'category__name', 'name'
+    )
 
     return render(request, 'djangoapp/pre_order.html', {
         'username': request.user.username,
         'student_id': student.student_id,
         'food_items': food_items
     })
-
 
 def signup(request):
     if request.method == "POST":
@@ -155,98 +158,92 @@ def user_logout(request):
 
 
 
-
 @login_required
 def add_student(request):
 
-    if request.method == "POST":
+    if request.method != "POST":
+        return redirect('pre_order')
 
-        student = get_object_or_404(
-            Student,
-            user=request.user
-        )
+    student = get_object_or_404(Student, user=request.user)
 
-        food_id = request.POST.get('food')
-        quantity = request.POST.get('quantity')
-        pickup_time = request.POST.get('pickup')
-        instructions = request.POST.get('instructions', '')
+    food_ids = request.POST.getlist('food[]')
+    quantities = request.POST.getlist('quantity[]')
 
-        # Validate quantity
+    pickup_time = request.POST.get('pickup')
+    instructions = request.POST.get('instructions', '')
+
+    # Read add-ons
+    cheese = request.POST.get('cheese') == 'cheese'
+    sauce = request.POST.get('sauce') == 'sauce'
+    fries = request.POST.get('fries') == 'fries'
+
+    # Validate selected food items
+    if not food_ids or len(food_ids) != len(quantities):
+        messages.error(request, "Please select at least one food item.")
+        return redirect('pre_order')
+
+    if not pickup_time:
+        messages.error(request, "Please select a pickup time.")
+        return redirect('pre_order')
+
+    order_items = []
+
+    for food_id, quantity in zip(food_ids, quantities):
+
         try:
+            food_id = int(food_id)
             quantity = int(quantity)
 
             if quantity < 1:
                 raise ValueError
 
         except (ValueError, TypeError):
-            messages.error(request, "Please enter a valid quantity.")
+            messages.error(request, "Please enter valid food items and quantities.")
             return redirect('pre_order')
 
-        # Find selected food item
-        food_item = get_object_or_404(
-            FoodItem,
+        food_item = FoodItem.objects.filter(
             id=food_id,
             is_available=True
-        )
+        ).first()
 
-        if not pickup_time:
-            messages.error(request, "Please select a pickup time.")
+        if food_item is None:
+            messages.error(request, "One of the selected food items is unavailable.")
             return redirect('pre_order')
 
-        # Get add-on selections
-        cheese = request.POST.get('cheese') == 'cheese'
-        sauce = request.POST.get('sauce') == 'sauce'
-        fries = request.POST.get('fries') == 'fries'
+        order_items.append((food_item, quantity))
 
-        # Calculate item price including selected add-ons
-        unit_price = food_item.price
+    # Create one order and save add-ons only once
+    with transaction.atomic():
 
-        if cheese:
-            unit_price += Decimal('15.00')
+        order = FoodOrder.objects.create(
+            student=student,
+            pickup_time=pickup_time,
+            instructions=instructions,
+            cheese=cheese,
+            sauce=sauce,
+            fries=fries
+        )
 
-        if sauce:
-            unit_price += Decimal('10.00')
-
-        if fries:
-            unit_price += Decimal('100.00')
-
-        # Create order and order item together
-        from django.db import transaction
-
-        with transaction.atomic():
-
-            order = FoodOrder.objects.create(
-                student=student,
-                pickup_time=pickup_time,
-                instructions=instructions
-            )
+        # Create multiple food items without adding add-on charges
+        for food_item, quantity in order_items:
 
             OrderItem.objects.create(
                 order=order,
                 food_item=food_item,
                 quantity=quantity,
-                unit_price=unit_price,
-                cheese=cheese,
-                sauce=sauce,
-                fries=fries
+                unit_price=food_item.price,
+                cheese=False,
+                sauce=False,
+                fries=False
             )
 
-        messages.success(
-            request,
-            "Your order has been placed successfully!"
-        )
+    messages.success(request, "Your order has been placed successfully!")
 
-        return redirect('your_order')
-
-    return redirect('pre_order')
-
+    return redirect('your_order')
 @login_required
 def your_order(request):
 
-    student = get_object_or_404(
-        Student,
-        user=request.user
-    )
+    student = get_object_or_404(Student, user=request.user)
 
     orders = FoodOrder.objects.filter(
         student=student
@@ -255,16 +252,48 @@ def your_order(request):
     ).order_by('-order_date')
 
     for order in orders:
-        order.total_amount = sum(
+
+        # Calculate food total
+        food_total = sum(
             (item.subtotal for item in order.items.all()),
             Decimal('0.00')
         )
+
+        # Calculate add-on charges ONCE per order
+        addon_total = Decimal('0.00')
+
+        if order.cheese:
+            addon_total += Decimal('15.00')
+
+        if order.sauce:
+            addon_total += Decimal('10.00')
+
+        if order.fries:
+            addon_total += Decimal('100.00')
+
+        order.addon_total = addon_total
+        order.total_amount = food_total + addon_total
+
+        # Prepare add-on display
+        addons = []
+
+        if order.cheese:
+            addons.append("Extra Cheese")
+
+        if order.sauce:
+            addons.append("Extra Sauce")
+
+        if order.fries:
+            addons.append("French Fries")
+
+        order.addons_display = ", ".join(addons) if addons else "None"
 
     return render(
         request,
         "djangoapp/your_order.html",
         {"orders": orders}
     )
+
 
 from django.shortcuts import get_object_or_404
 @login_required
@@ -291,38 +320,6 @@ def delete_order(request, id):
         )
 
     return redirect('your_order')
-
-
-@login_required
-def update_order(request, id):
-    student = Student.objects.get(user=request.user)
-
-    order = get_object_or_404(
-        FoodOrder,
-        id=id,
-        student_id=student.student_id
-    )   
-    if request.method == "POST":
-        order.student_name = request.POST.get("name")
-        # order.student_id = request.POST.get("student_id")
-        order.food = request.POST.get("food")
-
-        order.cheese = request.POST.get("cheese") == "cheese"
-        order.sauce = request.POST.get("sauce") == "sauce"
-        order.fries = request.POST.get("fries") == "fries"
-
-        order.quantity = request.POST.get("quantity")
-        order.pickup_time = request.POST.get("pickup")
-        order.instructions = request.POST.get("instructions")
-
-        order.save()
-        return redirect("your_order")
-    # return redirect("your_order")
-    return render(request, "djangoapp/update_order.html", {"order": order})
-
-
-
-
 
 
 
@@ -652,14 +649,9 @@ def manage_orders(request):
             'status_choices': FoodOrder.STATUS_CHOICES
         }
     )
-
 @login_required
 def update_order(request, id):
-
-    student = get_object_or_404(
-        Student,
-        user=request.user
-    )
+    student = get_object_or_404(Student, user=request.user)
 
     order = get_object_or_404(
         FoodOrder,
@@ -667,89 +659,64 @@ def update_order(request, id):
         student=student
     )
 
-    order_item = order.items.select_related(
-        'food_item'
-    ).first()
-
-    if not order_item:
-        messages.error(request, "No food item found in this order.")
-        return redirect('your_order')
-
-    if request.method == "POST":
-
-        food_id = request.POST.get('food')
-        quantity = request.POST.get('quantity')
-        pickup_time = request.POST.get('pickup')
-        instructions = request.POST.get('instructions', '')
-
-        try:
-            quantity = int(quantity)
-            if quantity < 1:
-                raise ValueError
-        except (ValueError, TypeError):
-            messages.error(request, "Please enter a valid quantity.")
-            return redirect('update_order', id=order.id)
-
-        food_item = get_object_or_404(
-            FoodItem,
-            id=food_id,
-            is_available=True
-        )
-
-        if not pickup_time:
-            messages.error(request, "Please select a pickup time.")
-            return redirect('update_order', id=order.id)
-
-        cheese = request.POST.get('cheese') == 'cheese'
-        sauce = request.POST.get('sauce') == 'sauce'
-        fries = request.POST.get('fries') == 'fries'
-
-        unit_price = food_item.price
-
-        if cheese:
-            unit_price += Decimal('15.00')
-
-        if sauce:
-            unit_price += Decimal('10.00')
-
-        if fries:
-            unit_price += Decimal('100.00')
-
-        from django.db import transaction
-
-        with transaction.atomic():
-
-            order.pickup_time = pickup_time
-            order.instructions = instructions
-            order.save()
-
-            order_item.food_item = food_item
-            order_item.quantity = quantity
-            order_item.unit_price = unit_price
-            order_item.cheese = cheese
-            order_item.sauce = sauce
-            order_item.fries = fries
-            order_item.save()
-
-        messages.success(request, "Your order has been updated successfully!")
-        return redirect('your_order')
-
     food_items = FoodItem.objects.filter(
         is_available=True
-    ).select_related(
-        'category'
-    ).order_by('category__id', 'name')
+    ).select_related('category')
 
-    return render(
-        request,
-        'djangoapp/update_order.html',
-        {
-            'order': order,
-            'order_item': order_item,
-            'student': student,
-            'food_items': food_items
-        }
-    )
+    order_items = order.items.select_related(
+        'food_item',
+        'food_item__category'
+    ).all()
+
+    print("ORDER:", order.id)
+    print("ORDER ITEMS:", order_items.count())
+
+    if request.method == "POST":
+        with transaction.atomic():
+            for item in order_items:
+                food_id = request.POST.get(f'food_{item.id}')
+                quantity = request.POST.get(f'quantity_{item.id}')
+
+                if not food_id or not quantity:
+                    messages.error(request, "Please select food and quantity.")
+                    return redirect('update_order', id=order.id)
+
+                try:
+                    quantity = int(quantity)
+                    if quantity < 1:
+                        raise ValueError
+                except ValueError:
+                    messages.error(request, "Quantity must be at least 1.")
+                    return redirect('update_order', id=order.id)
+
+                food_item = get_object_or_404(
+                    FoodItem,
+                    id=food_id,
+                    is_available=True
+                )
+
+                item.food_item = food_item
+                item.quantity = quantity
+                item.unit_price = food_item.price
+                item.save()
+
+            order.cheese = 'cheese' in request.POST
+            order.sauce = 'sauce' in request.POST
+            order.fries = 'fries' in request.POST
+            order.pickup_time = request.POST.get('pickup')
+            order.instructions = request.POST.get('instructions', '')
+
+            order.save()
+
+        messages.success(request, "Order updated successfully!")
+        return redirect('your_order')
+
+    return render(request, 'djangoapp/update_order.html', {
+        'order': order,
+        'order_items': order_items,
+        'food_items': food_items,
+        'student': student
+    })
 
 @role_required('Admin')
 def update_order_status(request, id):

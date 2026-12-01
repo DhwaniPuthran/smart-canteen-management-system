@@ -11,13 +11,6 @@
 <main class="profile-page">
 
     <h2>Manage Profile Image</h2>
-
-    {% if messages %}
-        {% for message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endif %}
-
     <div class="profile-image-preview">
         {% if student.profile_image %}
             <img src="{{ student.profile_image.url }}"

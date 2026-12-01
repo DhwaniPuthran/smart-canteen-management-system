@@ -49,7 +49,15 @@
         </nav>
 
     </header>
-
+    {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+                <div class="alert-message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
     <main>
         {% block content %}
         {% endblock %}

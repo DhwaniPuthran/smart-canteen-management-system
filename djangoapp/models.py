@@ -54,20 +54,21 @@ class FoodOrder(models.Model):
         blank=True
     )
 
-    order_date = models.DateTimeField(
-        default=timezone.now,
-        editable=False
-    )
-
+    order_date = models.DateTimeField(default=timezone.now, editable=False)
     pickup_time = models.TimeField()
     instructions = models.TextField(blank=True)
+
+    # Order-level add-ons
+    cheese = models.BooleanField(default=False)
+    sauce = models.BooleanField(default=False)
+    fries = models.BooleanField(default=False)
 
     STATUS_CHOICES = [
         ("Pending", "Pending"),
         ("Preparing", "Preparing"),
         ("Ready", "Ready"),
         ("Completed", "Completed"),
-        ("Cancelled", "Cancelled"),
+        ("Cancelled", "Cancelled")
     ]
 
     status = models.CharField(
@@ -78,7 +79,6 @@ class FoodOrder(models.Model):
 
     def __str__(self):
         return f"Order #{self.id}"
-
 
 # 5. ORDER ITEM
 class OrderItem(models.Model):

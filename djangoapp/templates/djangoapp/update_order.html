@@ -1,3 +1,4 @@
+
 {% extends 'djangoapp/base.html' %}
 {% load static %}
 
@@ -8,68 +9,96 @@
 {% endblock %}
 
 {% block content %}
+
 <main class="preorder-page">
     <section>
-        <h2>Update Your Order</h2>
+        <h2>Update Order #{{ order.id }}</h2>
 
         <form method="POST">
             {% csrf_token %}
 
-            <label for="name">Student Name:</label>
-            <input type="text" value="{{ request.user.username }}"
-                   id="name" readonly>
+            <label>Student Name:</label>
+            <input type="text" value="{{ request.user.username }}" readonly>
 
-            <label for="student_id">Student ID:</label>
-            <input type="text" value="{{ student.student_id }}"
-                   id="student_id" readonly>
+            <label>Student ID:</label>
+            <input type="text" value="{{ student.student_id }}" readonly>
 
-            <label for="food">Select Food:</label>
+            <h3>Food Items</h3>
 
-            <select id="food" name="food" required>
-                <option disabled value="">--Select Food--</option>
+            {% for item in order_items %}
+                <div class="order-item">
 
-                {% regroup food_items by category as category_list %}
+                    <h4>Item {{ forloop.counter }}</h4>
 
-                {% for category in category_list %}
-                    <optgroup label="{{ category.grouper.name }}">
-                        {% for item in category.list %}
-                            <option value="{{ item.id }}"
-                                {% if item.id == order_item.food_item_id %}selected{% endif %}>
-                                {{ item.name }} - ₹{{ item.price }}
+                    <p>
+                        Currently ordered:
+                        <strong>{{ item.food_item.name }}</strong>
+                    </p>
+
+                    <label for="food_{{ item.id }}">Change Food:</label>
+
+                    <select name="food_{{ item.id }}"
+                            id="food_{{ item.id }}" required>
+
+                        {% for food in food_items %}
+                            <option value="{{ food.id }}"
+                                {% if food.id == item.food_item_id %}selected{% endif %}>
+                                {{ food.name }} - ₹{{ food.price }}
                             </option>
                         {% endfor %}
-                    </optgroup>
-                {% endfor %}
-            </select>
 
-            <label>Add-ons:</label>
+                    </select>
+
+                    <label for="quantity_{{ item.id }}">Quantity:</label>
+
+                    <input type="number"
+                           name="quantity_{{ item.id }}"
+                           id="quantity_{{ item.id }}"
+                           value="{{ item.quantity }}"
+                           min="1"
+                           required>
+
+                </div>
+            {% empty %}
+                <p>No food items found for this order.</p>
+            {% endfor %}
+
+            <h3>Add-ons</h3>
 
             <input type="checkbox" id="cheese" name="cheese"
-                   value="cheese" {% if order_item.cheese %}checked{% endif %}>
+                   {% if order.cheese %}checked{% endif %}>
             <label for="cheese">Extra Cheese (₹15)</label>
 
+            <br>
+
             <input type="checkbox" id="sauce" name="sauce"
-                   value="sauce" {% if order_item.sauce %}checked{% endif %}>
+                   {% if order.sauce %}checked{% endif %}>
             <label for="sauce">Extra Sauce (₹10)</label>
 
+            <br>
+
             <input type="checkbox" id="fries" name="fries"
-                   value="fries" {% if order_item.fries %}checked{% endif %}>
+                   {% if order.fries %}checked{% endif %}>
             <label for="fries">French Fries (₹100)</label>
 
-            <label for="quantity">Quantity:</label>
-            <input type="number" value="{{ order_item.quantity }}"
-                   name="quantity" id="quantity" min="1" required>
+            <br>
 
             <label for="pickup">Pickup Time:</label>
-            <input type="time" value="{{ order.pickup_time|time:'H:i' }}"
-                   id="pickup" name="pickup" required>
+            <input type="time"
+                   value="{{ order.pickup_time|time:'H:i' }}"
+                   id="pickup"
+                   name="pickup"
+                   required>
 
             <label for="instructions">Special Instructions:</label>
-            <textarea id="instructions" name="instructions">{{ order.instructions }}</textarea>
+            <textarea id="instructions"
+                      name="instructions">{{ order.instructions }}</textarea>
 
             <button type="submit">Update Order</button>
             <button type="reset">Reset</button>
+
         </form>
     </section>
 </main>
+
 {% endblock %}
